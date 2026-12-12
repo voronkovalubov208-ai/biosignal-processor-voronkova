@@ -1,7 +1,7 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
-
+from pathlib import Path
 from signal_processor import (
     filter_signal,
     detect_r_peaks,
@@ -17,7 +17,11 @@ from signal_processor import (
 fs = 360
 
 # Загрузка и фильтрация ЭКГ
-raw_signal = np.loadtxt("test_data/raw_signal.txt")
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+raw_signal = np.loadtxt(
+    BASE_DIR / "test_data" / "raw_signal.txt"
+)
 filtered_signal = filter_signal(raw_signal, fs)
 
 # Обнаружение R и T

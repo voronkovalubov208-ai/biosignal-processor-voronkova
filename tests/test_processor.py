@@ -1,9 +1,14 @@
 
 import numpy as np
 from signal_processor import process_biosignal
+from pathlib import Path
 
 # Загрузка исходной ЭКГ
-raw_signal = np.loadtxt("test_data/raw_signal.txt")
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+raw_signal = np.loadtxt(
+    BASE_DIR / "test_data" / "raw_signal.txt"
+)
 
 # Запуск полного алгоритма обработки
 result = process_biosignal(raw_signal.tolist(), fs=360)

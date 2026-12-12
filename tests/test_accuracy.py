@@ -1,13 +1,17 @@
 
 import wfdb
 import numpy as np
-
+from pathlib import Path
 from signal_processor import filter_signal, detect_r_peaks
 
 fs = 360
 
 # Загрузка исходной ЭКГ
-raw_signal = np.loadtxt("test_data/raw_signal.txt")
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+raw_signal = np.loadtxt(
+    BASE_DIR / "test_data" / "raw_signal.txt"
+)
 
 # Фильтрация и обнаружение R-пиков
 filtered_signal = filter_signal(raw_signal, fs)
