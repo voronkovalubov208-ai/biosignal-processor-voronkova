@@ -40,6 +40,15 @@
 
 ## Установка и запуск
 
+Клонирование репозитория:
+
+```bash
+git clone https://github.com/voronkovalubov208-ai/biosignal-processor-voronkova.git
+cd biosignal-processor-voronkova
+git checkout dev
+```
+
+
 Создание виртуального окружения:
 
 ```powershell
@@ -170,3 +179,50 @@ https://physionet.org/content/mitdb/1.0.0/
 Поддерживается обработка одноколоночных файлов.
 
 Проект предназначен для учебных целей.
+
+
+## Пример HTTP-запроса
+
+Метод: POST.
+
+Адрес: http://127.0.0.1:8001/analyze?fs=360
+
+Тип содержимого: multipart/form-data.
+
+Пример запроса через curl:
+
+```bash
+curl -X POST "http://127.0.0.1:8001/analyze?fs=360" -F "file=@test_data/raw_signal.txt"
+```
+
+## Пример JSON-ответа
+
+```json
+{
+  "status": "success",
+  "fs": 360,
+  "raw_signal": [-0.145, -0.145],
+  "filtered_signal": [0.02, 0.03],
+  "detected_events": [[77, 207], [370, 507]],
+  "calculated_features": {
+    "mean_rt_ms": 356.71296,
+    "mean_r_amplitude": 1.171635,
+    "mean_t_amplitude": 0.041269,
+    "r_t_amplitude_ratio": 28.39005
+  }
+}
+```
+
+Массивы сигналов и событий приведены в сокращенном
+виде. Значения отсчетов приведены для иллюстрации
+формата ответа.
+
+## Пример ответа при ошибке
+
+```json
+{
+  "status": "error",
+  "detail": "Файл не содержит данных"
+}
+```
+
