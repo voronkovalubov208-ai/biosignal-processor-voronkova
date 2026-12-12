@@ -37,6 +37,20 @@ def filter_signal(
     )
 
     # Фильтрация без фазового сдвига
+    # Минимальная длина сигнала для двухпроходной фильтрации
+    padlen = 3 * (
+            2 * len(sos) + 1
+            - min(
+        np.sum(sos[:, 2] == 0),
+        np.sum(sos[:, 5] == 0)
+    )
+    )
+
+    if len(raw_data) <= padlen:
+        raise ValueError(
+            f"Слишком короткий сигнал. "
+            f"Необходимо минимум {padlen + 1} отсчетов"
+        )
     filtered_data = sosfiltfilt(sos, raw_data)
 
     return filtered_data
